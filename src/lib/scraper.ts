@@ -1,10 +1,9 @@
 import { resolve } from "node:path";
-import { chromium, type Page } from "playwright";
+import type { Page } from "playwright";
 import { parseMapsUrl } from "./maps-link";
+import { ScrapeError } from "./scrape-error";
 import { menuImageUrls, parseHoursRow, parsePrice, parseRating } from "./scrape-parse";
 import type { Period } from "./types";
-
-export class ScrapeError extends Error {}
 
 export type Scraped = {
   key: string;
@@ -78,6 +77,8 @@ async function scrape(target: URL): Promise<Scraped> {
   const url = new URL(target);
   url.searchParams.set("hl", "vi");
 
+  // Chỉ nạp Playwright khi thật sự cào: hosting chỉ xem không có nó.
+  const { chromium } = await import("playwright");
   // Chrome thật, chạy ẩn.
   const browser = await chromium
     .launchPersistentContext(resolve(".maps-profile"), {

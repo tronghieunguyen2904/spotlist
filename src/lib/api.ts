@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LinkError } from "./maps-link";
-import { ScrapeError } from "./scraper";
+import { ScrapeError } from "./scrape-error";
 import { isValidSession, SESSION_COOKIE } from "./session";
 
 export const fail = (message: string, status: number) =>
