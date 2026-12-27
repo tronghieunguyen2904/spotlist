@@ -25,7 +25,7 @@ npm run dev
 ## Đưa lên Netlify (chỉ xem)
 
 1. `npx netlify-cli login`
-2. Trên Netlify, thêm biến môi trường `DATABASE_URL` và `APP_PASSWORD` (mật khẩu dài).
+2. Trên Netlify, thêm biến môi trường `DATABASE_URL`. App không có đăng nhập: ai có link đều xem, sửa, xoá được.
 3. `npm run deploy:netlify`
 
 Bản trên Netlify không thêm hay làm mới quán được; làm việc đó trên máy ở nhà, dữ liệu dùng chung database.

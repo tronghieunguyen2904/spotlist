@@ -148,7 +148,7 @@ Quán "Đã lưu" là quán có dòng trong `user_notes`. Toạ độ trong `sca
 - 6 request quét chạy song song bằng `Promise.all`, chưa cần queue.
 - Lọc và lấy GPS ở Client Component.
 - Deploy Vercel gói Hobby (miễn phí, dùng phi thương mại), có sẵn HTTPS cho GPS.
-- Một mật khẩu đăng nhập, kiểm tra ở cả Route Handlers, để người lạ không đốt quota.
+- Không có đăng nhập (chủ dự án chốt, chấp nhận ai có link đều sửa và xoá được).
 
 **Bẫy "đang mở":** tính theo múi giờ của quán, xử lý ca qua đêm và quán 24h. Lễ Tết giờ thực có thể khác.
 

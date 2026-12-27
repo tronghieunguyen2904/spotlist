@@ -1,4 +1,4 @@
-import { fail, withAuth } from "@/lib/api";
+import { fail, withErrors } from "@/lib/api";
 import { db } from "@/lib/db";
 import { READONLY, READONLY_MESSAGE } from "@/lib/readonly";
 import { extractUrl, resolveLink } from "@/lib/maps-link";
@@ -7,10 +7,10 @@ import { placeKey, scrapePlace } from "@/lib/scraper";
 
 export const maxDuration = 60;
 
-export const GET = withAuth(async () => Response.json(await listSaved()));
+export const GET = withErrors(async () => Response.json(await listSaved()));
 
 /** Tra quán từ link và trả về bản xem trước; chưa đưa vào "Đã lưu". */
-export const POST = withAuth(async (req) => {
+export const POST = withErrors(async (req) => {
   if (READONLY) return fail(READONLY_MESSAGE, 403);
   const body = await req.json().catch(() => null);
   if (typeof body?.link !== "string") return fail("Thiếu link.", 400);

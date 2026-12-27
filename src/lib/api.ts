@@ -1,17 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LinkError } from "./maps-link";
 import { ScrapeError } from "./scrape-error";
-import { isValidSession, SESSION_COOKIE } from "./session";
 
 export const fail = (message: string, status: number) =>
   NextResponse.json({ error: message }, { status });
 
-/** Kiểm tra đăng nhập và đổi lỗi thành JSON cho Route Handler. */
-export function withAuth<C>(handler: (req: NextRequest, ctx: C) => Promise<Response>) {
+/** Đổi lỗi thành JSON cho Route Handler. */
+export function withErrors<C>(handler: (req: NextRequest, ctx: C) => Promise<Response>) {
   return async (req: NextRequest, ctx: C) => {
-    if (!isValidSession(req.cookies.get(SESSION_COOKIE)?.value)) {
-      return fail("Chưa đăng nhập.", 401);
-    }
     try {
       return await handler(req, ctx);
     } catch (error) {

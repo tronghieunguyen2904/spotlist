@@ -1,4 +1,4 @@
-import { fail, withAuth } from "@/lib/api";
+import { fail, withErrors } from "@/lib/api";
 import { db } from "@/lib/db";
 import { parseNote } from "@/lib/note-input";
 import { toDto } from "@/lib/places";
@@ -12,7 +12,7 @@ async function findPlace(ctx: Ctx) {
 }
 
 /** Lưu quán hoặc sửa ghi chú. */
-export const PUT = withAuth<Ctx>(async (req, ctx) => {
+export const PUT = withErrors<Ctx>(async (req, ctx) => {
   const place = await findPlace(ctx);
   if (!place) return fail("Không tìm thấy quán.", 404);
   const data = parseNote(await req.json().catch(() => null));
@@ -25,7 +25,7 @@ export const PUT = withAuth<Ctx>(async (req, ctx) => {
 });
 
 /** Bỏ khỏi "Đã lưu". */
-export const DELETE = withAuth<Ctx>(async (_req, ctx) => {
+export const DELETE = withErrors<Ctx>(async (_req, ctx) => {
   const place = await findPlace(ctx);
   if (!place) return fail("Không tìm thấy quán.", 404);
   await db.userNote.deleteMany({ where: { placeId: place.id } });
