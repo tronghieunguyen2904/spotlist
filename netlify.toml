@@ -5,3 +5,7 @@
 [build.environment]
   NEXT_PUBLIC_READONLY = "1"
   NODE_VERSION = "24"
+
+# Khai báo rõ: không có runtime này thì Netlify đăng nguyên .next như file tĩnh (404).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
