@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { openState } from "@/lib/hours";
+import { READONLY } from "@/lib/readonly";
 import type { Period, PlaceDto } from "@/lib/types";
 import { MenuViewer } from "./MenuViewer";
 
@@ -52,7 +53,9 @@ export function PlaceExtras({ place }: { place: PlaceDto }) {
         <h3 className="mb-2 text-sm font-medium">Thực đơn</h3>
         {place.menuImages.length === 0 && (
           <p className="text-sm text-muted">
-            Chưa có ảnh. Bấm Làm mới; nếu vẫn không có thì quán chưa đăng thực đơn hoặc cần chạy lại npm run maps:login.
+            {READONLY
+              ? "Chưa có ảnh thực đơn."
+              : "Chưa có ảnh. Bấm Làm mới; nếu vẫn không có thì quán chưa đăng thực đơn hoặc cần chạy lại npm run maps:login."}
           </p>
         )}
         <div className="grid grid-cols-3 gap-2">

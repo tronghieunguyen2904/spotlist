@@ -11,7 +11,8 @@
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "test": "vitest run",
-    "maps:login": "node scripts/maps-login.mjs"
+    "maps:login": "node scripts/maps-login.mjs",
+    "deploy:netlify": "node scripts/deploy-netlify.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

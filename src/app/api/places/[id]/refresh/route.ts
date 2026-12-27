@@ -1,3 +1,4 @@
+import { READONLY, READONLY_MESSAGE } from "@/lib/readonly";
 import { fail, withAuth } from "@/lib/api";
 import { db } from "@/lib/db";
 import { extractUrl } from "@/lib/maps-link";
@@ -9,6 +10,7 @@ type Ctx = RouteContext<"/api/places/[id]/refresh">;
 export const maxDuration = 60;
 
 export const POST = withAuth<Ctx>(async (_req, ctx) => {
+  if (READONLY) return fail(READONLY_MESSAGE, 403);
   const id = Number((await ctx.params).id);
   if (!Number.isInteger(id) || id < 1 || id > 2_147_483_647) {
     return fail("Không tìm thấy quán.", 404);

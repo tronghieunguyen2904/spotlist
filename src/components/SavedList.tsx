@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import { request } from "@/lib/client";
 import { distanceMeters } from "@/lib/geo";
 import { openState } from "@/lib/hours";
+import { READONLY } from "@/lib/readonly";
 import type { LatLng, Note, PlaceDto } from "@/lib/types";
 import { NoteForm } from "./NoteForm";
 import { PlaceExtras } from "./PlaceExtras";
@@ -177,8 +178,8 @@ export function SavedList() {
           ))}
         </div>
       ) : all.length === 0 ? (
-        <Empty icon={Bookmark} title="Chưa lưu quán nào" text="Dán link Google Maps để lưu quán đầu tiên.">
-          <Link href="/add" className={primaryButton}>Thêm quán</Link>
+        <Empty icon={Bookmark} title="Chưa lưu quán nào" text={READONLY ? "Thêm quán trên máy ở nhà." : "Dán link Google Maps để lưu quán đầu tiên."}>
+          {!READONLY && <Link href="/add" className={primaryButton}>Thêm quán</Link>}
         </Empty>
       ) : shown.length === 0 ? (
         <Empty icon={Tag} title="Không quán nào khớp" text="Thử bỏ bớt bộ lọc." />
@@ -243,9 +244,11 @@ export function SavedList() {
           </div>
           <div className="flex flex-wrap gap-2">
             {current.mapsUrl && <a className={outlineButton} href={current.mapsUrl} target="_blank" rel="noreferrer"><ExternalLink className="size-4" />Maps</a>}
-            <button type="button" className={outlineButton} disabled={busy} onClick={() => refresh(current.id)}>
-              <RefreshCw className={`size-4 ${busy ? "animate-spin" : ""}`} />Làm mới
-            </button>
+            {!READONLY && (
+              <button type="button" className={outlineButton} disabled={busy} onClick={() => refresh(current.id)}>
+                <RefreshCw className={`size-4 ${busy ? "animate-spin" : ""}`} />Làm mới
+              </button>
+            )}
           </div>
           <PlaceExtras place={current} />
           <NoteForm initial={current.note} busy={busy} onSave={(note) => save(current.id, note)} />

@@ -1,7 +1,10 @@
+import { redirect } from "next/navigation";
 import { AddPlace } from "@/components/AddPlace";
 import { TabBar } from "@/components/TabBar";
+import { READONLY } from "@/lib/readonly";
 
 export default function Add() {
+  if (READONLY) redirect("/");
   return (
     <main className="mx-auto w-full max-w-md space-y-4 p-4 pb-24">
       <header>

@@ -21,3 +21,11 @@ npm run dev
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Kiểm tra kiểu |
 | `npm run db:push` | Đẩy schema Prisma lên database |
+
+## Đưa lên Netlify (chỉ xem)
+
+1. `npx netlify-cli login`
+2. Trên Netlify, thêm biến môi trường `DATABASE_URL` và `APP_PASSWORD` (mật khẩu dài).
+3. `npm run deploy:netlify`
+
+Bản trên Netlify không thêm hay làm mới quán được; làm việc đó trên máy ở nhà, dữ liệu dùng chung database.

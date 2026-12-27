@@ -49,3 +49,5 @@ next-env.d.ts
 
 # hồ sơ Chrome đã đăng nhập Google (chứa cookie)
 /.maps-profile/
+
+/.netlify/
