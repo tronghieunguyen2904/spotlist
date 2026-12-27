@@ -3,12 +3,11 @@
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-/** Xem ảnh thực đơn toàn màn hình: vuốt ngang để chuyển, chạm ảnh để phóng to. */
+/** Xem ảnh thực đơn toàn màn hình: vuốt ngang để chuyển, chụm hai ngón để phóng to. */
 export function MenuViewer({ images, start, onClose }: { images: string[]; start: number; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(start);
-  const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal();
@@ -27,24 +26,14 @@ export function MenuViewer({ images, start, onClose }: { images: string[]; start
         ref={track}
         onScroll={(e) => {
           const next = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
-          if (next !== index) {
-            setIndex(next);
-            setZoomed(false);
-          }
+          if (next !== index) setIndex(next);
         }}
-        className={`scrollbar-clean flex h-full snap-x snap-mandatory ${zoomed ? "overflow-x-hidden" : "overflow-x-auto"}`}
+        className="scrollbar-clean flex h-full snap-x snap-mandatory overflow-x-auto"
       >
         {images.map((src, i) => (
-          <div key={src} className={`h-full w-full shrink-0 snap-center overflow-auto ${zoomed && i === index ? "" : "grid place-items-center"}`}>
+          <div key={src} className="h-full w-full shrink-0 snap-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh ngoài */}
-            <img
-              src={src}
-              alt={`Thực đơn ${i + 1}`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              onClick={() => setZoomed(!zoomed)}
-              className={zoomed && i === index ? "w-[250%] max-w-none" : "max-h-full max-w-full object-contain"}
-            />
+            <img src={src} alt={`Thực đơn ${i + 1}`} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain" />
           </div>
         ))}
       </div>
