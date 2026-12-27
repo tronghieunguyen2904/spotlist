@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Cache dữ liệu Google. Mọi cột trừ googlePlaceId đều xoá và lấy lại được.
+model Place {
+  id               Int       @id @default(autoincrement())
+  googlePlaceId    String    @unique @map("google_place_id")
+  name             String?
+  address          String?
+  lat              Float?
+  lng              Float?
+  rating           Float?
+  ratingCount      Int?      @map("rating_count")
+  priceLevel       Int?      @map("price_level") @db.SmallInt
+  primaryType      String?   @map("primary_type")
+  openingHours     Json?     @map("opening_hours")
+  utcOffsetMinutes Int?      @map("utc_offset_minutes")
+  businessStatus   String?   @map("business_status")
+  mapsUrl          String?   @map("maps_url")
+  websiteUrl       String?   @map("website_url")
+  priceText        String?   @map("price_text")
+  menuImages       String[]  @default([]) @map("menu_images")
+  fetchedAt        DateTime? @map("fetched_at")
+  note             UserNote?
+
+  @@map("places")
+}
+
+model UserNote {
+  id        Int      @id @default(autoincrement())
+  placeId   Int      @unique @map("place_id")
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  label     String?
+  note      String?
+  tags      String[] @default([])
+  status    String   @default("want") // want | visited | skip
+  source    String   @default("manual") // manual | scan
+  trip      String?
+  menuUrl   String?  @map("menu_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("user_notes")
+}
